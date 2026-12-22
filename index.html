@@ -144,10 +144,10 @@
         /* Projets : parcours en étapes et diaporama (motifs vus sur Pixlpin, code écrit pour ce site) */
         .projects { background: var(--plane); }
         .parcours { display: grid; gap: clamp(22px, 2.6vw, 32px); }
-        .stepper { position: relative; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; }
-        .stepper::before, .stepper::after { content: ""; position: absolute; top: 21px; left: 12.5%; height: 2px; }
-        .stepper::before { right: 12.5%; background: repeating-linear-gradient(90deg, var(--plane-ink) 0 6px, transparent 6px 12px); opacity: 0.45; }
-        .stepper::after { width: 50%; background: var(--ink); transform-origin: left; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s; }
+        .stepper { position: relative; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; }
+        .stepper::before, .stepper::after { content: ""; position: absolute; top: 21px; left: 10%; height: 2px; }
+        .stepper::before { right: 10%; background: repeating-linear-gradient(90deg, var(--plane-ink) 0 6px, transparent 6px 12px); opacity: 0.45; }
+        .stepper::after { width: 60%; background: var(--ink); transform-origin: left; transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.35s; }
         .js .parcours:not(.in) .stepper::after { transform: scaleX(0); }
         .step-btn { position: relative; z-index: 1; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 0 6px 12px; background: none; border: 0; font: inherit; color: var(--plane-ink); text-align: center; cursor: pointer; transition: color 0.2s; }
         .step-node { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 10px; border-radius: 50%; background: var(--ink); color: var(--plane); box-shadow: 0 0 0 5px var(--plane); transition: box-shadow 0.25s, transform 0.25s; }
@@ -376,6 +376,11 @@
             .copy-btn span { display: none; }
             .proof-table { font-size: 14px; }
         }
+        @media (max-width: 420px) {
+            .step-t { font-size: 11px; }
+            .proof-table { font-size: 13px; }
+            .proof-table th, .proof-table td { padding: 9px 6px; }
+        }
     </style>
     <script>document.documentElement.classList.add('js'); try { var theme = localStorage.getItem('theme'); if (theme === 'dark' || theme === 'light') document.documentElement.setAttribute('data-theme', theme); } catch (e) {}</script>
 </head>
@@ -498,7 +503,7 @@
                     <span class="comp-level">BUT1 et S3</span>
                 </div>
                 <ul class="ac-list">
-                        <li class="reveal" style="--d: 0.00s"><button type="button" class="ac" onclick="openModal('modal-g')"><span class="ac-code">G.1</span><span class="ac-text">Je rédige et archive des documents professionnels.<span class="ac-proof">Kart à hélice, Système domotique, Système sonore et lumineux</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
+                        <li class="reveal" style="--d: 0.00s"><button type="button" class="ac" onclick="openModal('modal-g')"><span class="ac-code">G.1</span><span class="ac-text">Je rédige et archive des documents professionnels.<span class="ac-proof">Kart à hélice, Système domotique, Système sonore et lumineux, Thermomètre de bain</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
                         <li class="reveal" style="--d: 0.06s"><button type="button" class="ac" onclick="openModal('modal-g')"><span class="ac-code">G.2</span><span class="ac-text">J'effectue des tâches administratives (commandes, devis, budget).<span class="ac-proof">Système domotique</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
                         <li class="reveal" style="--d: 0.12s"><div class="ac pending"><span class="ac-code">G.3</span><span class="ac-text">Je privilégie une démarche éthique face aux enjeux économiques, réglementaires et environnementaux.<span class="ac-proof">Preuve à venir</span></span></div></li>
                 </ul>
@@ -515,23 +520,34 @@
             <div class="parcours reveal" style="--d: 0.08s">
                 <ol class="stepper" aria-label="Parcours, du S1 au stage">
                     <li class="step done"><button type="button" class="step-btn" aria-controls="slide-s1"><span class="step-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="step-k">S1</span><span class="step-t">Son et lumière</span></button></li>
+                    <li class="step done"><button type="button" class="step-btn" aria-controls="slide-s1b"><span class="step-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="step-k">S1</span><span class="step-t">Thermo&shy;mètre</span></button></li>
                     <li class="step done"><button type="button" class="step-btn" aria-controls="slide-s2"><span class="step-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="step-k">S2</span><span class="step-t">Kart à hélice</span></button></li>
                     <li class="step done"><button type="button" class="step-btn" aria-controls="slide-s3"><span class="step-node"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="step-k">S3</span><span class="step-t">Domotique</span></button></li>
                     <li class="step next"><button type="button" class="step-btn" aria-controls="slide-stage"><span class="step-node"></span><span class="step-k">Stage</span><span class="step-t">Recherche en cours</span></button></li>
                 </ol>
                 <div class="slider" role="region" aria-roledescription="carrousel" aria-label="Projets de SAÉ">
                     <div class="slider-track" tabindex="0">
-                        <article class="slide" id="slide-s1" aria-roledescription="diapositive" aria-label="1 sur 4">
-                            <a class="slide-fig photo" href="#projets" tabindex="-1" aria-hidden="true" onclick="openModalAt('modal-v1', 'v1-slr'); return false;"><img src="sae_carte_slr.jpg" alt="" width="880" height="660" loading="lazy"></a>
+                        <article class="slide" id="slide-s1" aria-roledescription="diapositive" aria-label="1 sur 5">
+                            <a class="slide-fig photo" href="#projets" tabindex="-1" aria-hidden="true" onclick="openModal('modal-slr'); return false;"><img src="sae_carte_slr.jpg" alt="" width="880" height="660" loading="lazy"></a>
                             <div class="slide-body">
-                                <p class="proj-meta">SAÉ S1, 1re année</p>
+                                <p class="proj-meta">SAÉ S1, 1re année, septembre à octobre 2025</p>
                                 <h3>Système sonore et lumineux pour maquette de Rafale</h3>
-                                <p>J'ai rédigé le dossier de vérification de la carte lumière. L'essai du clignotement, relevé à l'oscilloscope sur le banc, donne une période de 1,85 s pour 1,9 s ± 20 % attendus : conforme.</p>
-                                <ul class="tags"><li>Procédure d'essais</li><li>Oscilloscope</li><li>Dossier de vérification</li></ul>
-                                <div class="slide-actions"><a class="btn btn-dark" href="#projets" onclick="openModalAt('modal-v1', 'v1-slr'); return false;">Voir l'essai <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                                <p>J'ai rédigé le dossier de fabrication de la carte lumière, je l'ai soudée puis testée sur banc. Le voyant clignote toutes les 1,75 s pour 1,9 s ± 20 % attendus : conforme.</p>
+                                <ul class="tags"><li>NE555</li><li>Dossier de fabrication</li><li>Oscilloscope</li></ul>
+                                <div class="slide-actions"><a class="btn btn-dark" href="#projets" onclick="openModal('modal-slr'); return false;">Voir le projet <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
                             </div>
                         </article>
-                        <article class="slide" id="slide-s2" aria-roledescription="diapositive" aria-label="2 sur 4">
+                        <article class="slide" id="slide-s1b" aria-roledescription="diapositive" aria-label="2 sur 5">
+                            <a class="slide-fig photo" href="#projets" tabindex="-1" aria-hidden="true" onclick="openModal('modal-thermometre'); return false;"><img src="tdb_etuve_vert.jpg" alt="" loading="lazy"></a>
+                            <div class="slide-body">
+                                <p class="proj-meta">SAÉ S1, 1re année, octobre 2025 à janvier 2026</p>
+                                <h3>Thermomètre de bain</h3>
+                                <p>Carte analogique, sans microcontrôleur, qui indique par trois voyants si l'eau est trop froide, adaptée ou trop chaude. Les seuils mesurés en étuve, 36,0 °C et 39,1 °C, sont conformes.</p>
+                                <ul class="tags"><li>LM35</li><li>MCP6002</li><li>Porte NOR</li><li>Proteus</li></ul>
+                                <div class="slide-actions"><a class="btn btn-dark" href="#projets" onclick="openModal('modal-thermometre'); return false;">Voir le projet <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+                            </div>
+                        </article>
+                        <article class="slide" id="slide-s2" aria-roledescription="diapositive" aria-label="3 sur 5">
                             <a class="slide-fig" href="#projets" tabindex="-1" aria-hidden="true" onclick="openModal('modal-kart'); return false;"><img src="image_c0147a.jpg" alt="" width="744" height="679" loading="lazy"></a>
                             <div class="slide-body">
                                 <p class="proj-meta">SAÉ S2, 1re année, janvier à juin 2026</p>
@@ -541,17 +557,17 @@
                                 <div class="slide-actions"><a class="btn btn-dark" href="#projets" onclick="openModal('modal-kart'); return false;">Voir le projet <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
                             </div>
                         </article>
-                        <article class="slide" id="slide-s3" aria-roledescription="diapositive" aria-label="3 sur 4">
+                        <article class="slide" id="slide-s3" aria-roledescription="diapositive" aria-label="4 sur 5">
                             <a class="slide-fig" href="#projets" tabindex="-1" aria-hidden="true" onclick="openModal('modal-domotique'); return false;"><img src="domo_schema.png" alt="" width="2339" height="1654" loading="lazy"></a>
                             <div class="slide-body">
-                                <p class="proj-meta">SAÉ S3, 2e année, septembre à novembre 2026</p>
+                                <p class="proj-meta">SAÉ S3, 2e année, septembre à décembre 2026</p>
                                 <h3>Système domotique connecté</h3>
                                 <p>Boîtier qui mesure la température, l'humidité, la luminosité et la présence dans une chambre étudiante, pilote une lumière et un ventilateur, et transmet ses données à Home Assistant par <span class="nowrap">Wi-Fi</span>.</p>
                                 <ul class="tags"><li>ESP8266</li><li>C++</li><li>KiCad</li><li>MQTT</li><li>Home Assistant</li></ul>
                                 <div class="slide-actions"><a class="btn btn-dark" href="#projets" onclick="openModal('modal-domotique'); return false;">Voir le projet <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
                             </div>
                         </article>
-                        <article class="slide" id="slide-stage" aria-roledescription="diapositive" aria-label="4 sur 4">
+                        <article class="slide" id="slide-stage" aria-roledescription="diapositive" aria-label="5 sur 5">
                             <div class="slide-fig stage-fig" aria-hidden="true">
                                 <p class="status">À la recherche d'un stage en automatisme</p>
                                 <small>BUT GEII, parcours AII</small>
@@ -566,7 +582,7 @@
                     </div>
                 </div>
                 <div class="slider-ctrl">
-                    <p class="slider-count" aria-live="polite" aria-atomic="true"><b>01</b> / 04</p>
+                    <p class="slider-count" aria-live="polite" aria-atomic="true"><b>01</b> / 05</p>
                     <div class="slider-btns">
                         <button type="button" class="round-btn" data-dir="-1" aria-label="Projet précédent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
                         <button type="button" class="round-btn" data-dir="1" aria-label="Projet suivant"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -624,6 +640,156 @@
     </div>
 </footer>
 
+<div class="modal-overlay" id="modal-slr" onclick="closeModal(event, 'modal-slr')">
+    <div class="modal-content" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+        <div class="modal-top-bar">
+            <span class="modal-ref">Projet : système sonore et lumineux</span>
+            <button class="close-btn" type="button" aria-label="Fermer" onclick="forceCloseModal('modal-slr')"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="modal-inner">
+            <p class="modal-subtitle">Septembre à octobre 2025, BUT1 S1</p>
+            <h2 class="modal-title">Système sonore et lumineux pour Rafale miniature</h2>
+            <div class="modal-grid">
+                <div class="modal-image-container">
+                    <img src="sae_carte_slr.jpg" alt="Carte lumière du système, alimentée sur son banc" loading="lazy">
+                </div>
+                <div class="modal-text-container">
+                    <p class="highlight-text">Carte lumière d'un planeur lancé de nuit. Le voyant jaune clignote avec une période de 1,75 s, pour 1,9 s ± 20 % demandés.</p>
+                    <h3 class="missions-title">Contexte et objectif</h3>
+                    <p>Un client fictif, Toy Corporation, veut rendre visibles et sonores des planeurs lancés en soirée. Le système réunit une carte son et une carte lumière, à partir d'une conception préliminaire fournie par les enseignants. Ce premier projet servait à prendre en main les outils du BUT. Le voyant jaune doit s'allumer 0,1 s toutes les 1,9 s, à ± 20 %. Les voyants rouge et vert restent allumés, à 500 mcd ± 50 %.</p>
+                    <h3 class="missions-title">Ma contribution</h3>
+                    <ul class="missions-list">
+                        <li>Dossier de fabrication de la carte lumière : schéma, nomenclature, typons, plan de perçage et implantation</li>
+                        <li>Soudure de la carte</li>
+                        <li>Essai du clignotement et mesure de l'intensité des voyants</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem;">Un coéquipier a relu les dossiers.</p>
+                </div>
+            </div>
+
+            <h3 class="missions-title" style="margin-top: 2.5rem;">Démarche technique</h3>
+            <ul class="missions-list">
+                <li><strong>Comprendre le montage</strong> : un NE555 en astable reste plus longtemps à l'état haut qu'à l'état bas. Le voyant est donc câblé pour s'allumer à l'état bas.</li>
+                <li><strong>Prévoir la valeur</strong> : avec R1 = 22 kΩ, R2 = 1,5 kΩ et C1 = 100 µF, le temps allumé vaut 0,693 × R2 × C1 = 0,10 s et la période 0,693 × (R1 + 2 × R2) × C1 = 1,73 s.</li>
+                <li><strong>Préparer la fabrication</strong> : typons à l'échelle 1, perçages de 0,8 à 1,5 mm, connecteurs des voyants placés sous la carte.</li>
+                <li><strong>Mesurer</strong> : carte alimentée en 5 V sur le banc, signal relevé à l'oscilloscope aux bornes du voyant.</li>
+            </ul>
+
+            <h3 class="missions-title" style="margin-top: 2.5rem;">Résultats</h3>
+            <div class="table-scroll">
+                <table class="proof-table">
+                    <thead><tr><th>Exigence</th><th>Attendu</th><th>Mesuré</th><th>Statut</th></tr></thead>
+                    <tbody>
+                        <tr><td>Période du clignotement</td><td>1,52 à 2,28 s</td><td>1,75 s</td><td>Conforme</td></tr>
+                        <tr><td>Temps allumé</td><td>0,08 à 0,12 s</td><td>≈ 0,10 s</td><td>Conforme</td></tr>
+                        <tr><td>Intensité des voyants</td><td>250 à 750 mcd</td><td>Mesurée, valeurs non consignées</td><td>Non démontré</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="proof-gallery" style="margin-top: 20px;">
+                <div class="proof-item">
+                    <img src="slr_banc_2.jpg" alt="Carte lumière en fonctionnement sur son banc" loading="lazy">
+                    <p class="proof-caption">Carte lumière en fonctionnement sur le banc</p>
+                </div>
+                <div class="proof-item">
+                    <img src="slr_oscillo_0.png" alt="Capture d'oscilloscope du signal de clignotement" loading="lazy">
+                    <p class="proof-caption">Signal relevé à l'oscilloscope, 500 ms par division</p>
+                </div>
+            </div>
+
+            <h3 class="missions-title" style="margin-top: 2.5rem;">Compétences mobilisées</h3>
+            <ul class="missions-list">
+                <li><strong>C.4</strong> : dossier de fabrication de la carte lumière</li>
+                <li><a href="#" onclick="switchModalAt('modal-slr', 'modal-v1', 'v1-slr'); return false;">V.1 : essai du clignotement</a></li>
+                <li><a href="#" onclick="switchModal('modal-slr', 'modal-g'); return false;">G.1 : documents professionnels</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="modal-thermometre" onclick="closeModal(event, 'modal-thermometre')">
+    <div class="modal-content" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+        <div class="modal-top-bar">
+            <span class="modal-ref">Projet : thermomètre de bain</span>
+            <button class="close-btn" type="button" aria-label="Fermer" onclick="forceCloseModal('modal-thermometre')"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="modal-inner">
+            <p class="modal-subtitle">Octobre 2025 à janvier 2026, BUT1 S1</p>
+            <h2 class="modal-title">Thermomètre de bain pour bébé</h2>
+            <div class="modal-grid">
+                <div class="modal-image-container">
+                    <img src="tdb_principe.svg" alt="Schéma de principe : un capteur LM35DZ alimente deux comparateurs réglés à 0,36 V et 0,39 V, qui commandent les voyants bleu et rouge ; une porte NOR commande le voyant vert" width="720" height="520" loading="lazy">
+                </div>
+                <div class="modal-text-container">
+                    <p class="highlight-text">Carte analogique qui indique par trois voyants si l'eau du bain est trop froide, adaptée ou trop chaude. Seuils mesurés en étuve : 36,0 °C et 39,1 °C.</p>
+                    <h3 class="missions-title">Contexte et objectif</h3>
+                    <p>Un client fictif, Baby Corporation, veut un thermomètre simple et peu coûteux. Le voyant est bleu sous 36 °C, vert entre 36 et 39 °C, rouge au-dessus, avec ± 5 % sur les seuils. La carte mesure 100 × 60 mm, tient 24 h sur accumulateur et coûte moins de 20 € TTC. Le projet a duré 40 heures, à quatre, en deux binômes.</p>
+                    <h3 class="missions-title">Ma contribution, en binôme</h3>
+                    <ul class="missions-list">
+                        <li>Conception du traitement et de l'action : comparaison aux seuils, commande et intensité des voyants, placement des composants</li>
+                        <li>Schéma, nomenclature et processus du dossier de fabrication</li>
+                        <li>Essais de dimensions, d'autonomie, de marche/arrêt et de seuils</li>
+                    </ul>
+                    <p style="margin-top: 0.75rem;">L'autre binôme a traité l'acquisition et l'énergie.</p>
+                </div>
+            </div>
+
+            <h3 class="missions-title" style="margin-top: 2.5rem;">Démarche technique</h3>
+            <ul class="missions-list">
+                <li><strong>Traduire les seuils en tensions</strong> : le capteur LM35DZ délivre 10 mV/°C, donc 0,36 V à 36 °C et 0,39 V à 39 °C.</li>
+                <li><strong>Comparer sans microcontrôleur</strong> : les deux amplificateurs d'un MCP6002 comparent la mesure aux seuils. Une porte NOR (74HC02) allume le vert quand aucun des deux n'est actif.</li>
+                <li><strong>Dimensionner les voyants</strong> : pour 50 mcd, il faut 5 mA (rouge), 3,2 mA (vert) et 0,5 mA (bleu), d'où des résistances de 620 Ω, 1 kΩ et 4,7 kΩ.</li>
+                <li><strong>Valider avant de fabriquer</strong> : simulation des trois cas sous ISIS, puis routage sous ARES.</li>
+                <li><strong>Contrôler avant la mise sous tension</strong> : une résistance de 1,8 kΩ avait été soudée à la place d'une 1 kΩ. L'erreur a été repérée au contrôle final et le composant remplacé.</li>
+            </ul>
+
+            <h3 class="missions-title" style="margin-top: 2.5rem;">Résultats</h3>
+            <div class="table-scroll">
+                <table class="proof-table">
+                    <thead><tr><th>Exigence</th><th>Attendu</th><th>Mesuré</th><th>Statut</th></tr></thead>
+                    <tbody>
+                        <tr><td>Seuil froid</td><td>36 °C ± 5 %</td><td>36,0 °C en étuve</td><td>Conforme</td></tr>
+                        <tr><td>Seuil chaud</td><td>39 °C ± 5 %</td><td>39,1 °C en étuve</td><td>Conforme</td></tr>
+                        <tr><td>Autonomie</td><td>≥ 24 h</td><td>37 h, calculées à partir de 7,48 mA mesurés</td><td>Conforme</td></tr>
+                        <tr><td>Intensité des voyants</td><td>50 mcd ± 10 %</td><td>45,7 à 52 mcd</td><td>Conforme</td></tr>
+                        <tr><td>Largeur</td><td>60 ± 0,5 mm</td><td>60,27 mm</td><td>Conforme</td></tr>
+                        <tr><td>Longueur</td><td>100 ± 0,5 mm</td><td>100,82 mm</td><td>Non conforme</td></tr>
+                        <tr><td>Trous de fixation</td><td>4 ± 0,2 mm</td><td>3,06 à 3,23 mm</td><td>Non conforme</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1rem;">L'essai de dimensions est le seul non conforme sur sept. Le dossier de vérification propose de recouper la carte et de repercer les trous à 4 mm ; cette reprise n'a pas été faite.</p>
+            <div class="proof-gallery" style="margin-top: 20px;">
+                <div class="proof-item">
+                    <img src="tdb_etuve_bleu.jpg" alt="Carte dans l'étuve à 35,9 °C, voyant bleu allumé" loading="lazy">
+                    <p class="proof-caption">Étuve à 35,9 °C : voyant bleu</p>
+                </div>
+                <div class="proof-item">
+                    <img src="tdb_etuve_vert.jpg" alt="Carte dans l'étuve à 36,0 °C, voyant vert allumé" loading="lazy">
+                    <p class="proof-caption">Étuve à 36,0 °C : passage au vert</p>
+                </div>
+                <div class="proof-item">
+                    <img src="tdb_etuve_rouge.jpg" alt="Carte dans l'étuve à 39,1 °C, voyant rouge allumé" loading="lazy">
+                    <p class="proof-caption">Étuve à 39,1 °C : passage au rouge</p>
+                </div>
+            </div>
+
+            <h3 class="missions-title" style="margin-top: 2.5rem;">Compétences mobilisées</h3>
+            <ul class="missions-list">
+                <li><strong>C.2</strong> : comparaison à deux seuils avec un MCP6002 et une porte NOR, choisie pour son coût</li>
+                <li><strong>C.3</strong> : simulation des trois cas sous ISIS, routage sous ARES</li>
+                <li><strong>C.4</strong> : dossiers de conception et de fabrication, co-rédigés</li>
+                <li><strong>V.1</strong> : procédure d'essai des seuils en étuve</li>
+                <li><strong>V.2</strong> : résistance erronée remplacée, écarts de dimensions identifiés</li>
+                <li><a href="#" onclick="switchModal('modal-thermometre', 'modal-g'); return false;">G.1 : documents professionnels</a></li>
+            </ul>
+
+            <h3 class="missions-title" style="margin-top: 2.5rem;">Avec le recul</h3>
+            <p>L'erreur de résistance venait d'un composant mal rangé, et les vérifications préliminaires l'ont arrêtée avant la mise sous tension. Je détaillerais davantage le dossier de conception, je prendrais plus de photos et je préparerais mieux les revues de projet.</p>
+        </div>
+    </div>
+</div>
+
 <div class="modal-overlay" id="modal-kart" onclick="closeModal(event, 'modal-kart')">
     <div class="modal-content" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
         <div class="modal-top-bar">
@@ -649,16 +815,18 @@
                         <li>Schéma électronique et routage PCB sur <strong>Proteus</strong></li>
                         <li>Simulation du circuit sur <strong>Proteus</strong></li>
                         <li>Fabrication PCB par insoleuse UV et gravure chimique</li>
-                        <li>Décodage protocole IR <strong>NEC</strong> en C (ATMEGA328P)</li>
+                        <li>Programmation en C de la commande des actionneurs du récepteur (ATMEGA328P), en binôme</li>
                         <li>Assemblage mécanique et intégration système</li>
                     </ul>
+                    <h3 class="missions-title" style="margin-top: 2rem;">Résultats</h3>
+                    <p>22 exigences conformes sur 24. Les deux écarts : un voyant de l'émetteur trop lumineux (96,44 mcd pour 50 mcd ± 20 %) et un trou de fixation du récepteur mal placé (4,94 mm du bord pour 6 ± 0,5 mm).</p>
                     <h3 class="missions-title" style="margin-top: 2rem;">Compétences mobilisées</h3>
                     <ul class="missions-list">
                         <li><a href="#" onclick="switchModal('modal-kart', 'modal-c1'); return false;">C.1 : analyse fonctionnelle</a></li>
                         <li><a href="#" onclick="switchModal('modal-kart', 'modal-c2'); return false;">C.2 : choix du microcontrôleur</a></li>
                         <li><a href="#" onclick="switchModal('modal-kart', 'modal-c3'); return false;">C.3 : maquettage et prototype</a></li>
                         <li><a href="#" onclick="switchModal('modal-kart', 'modal-c4'); return false;">C.4 : dossiers de conception et de fabrication</a></li>
-                        <li><a href="#" onclick="switchModal('modal-kart', 'modal-v1'); return false;">V.1 : essai de la trame NEC</a></li>
+                        <li><a href="#" onclick="switchModal('modal-kart', 'modal-v1'); return false;">V.1 : essais de l'émetteur et du récepteur</a></li>
                         <li><a href="#" onclick="switchModal('modal-kart', 'modal-v2'); return false;">V.2 : contrôle dimensionnel du récepteur</a></li>
                         <li><a href="#" onclick="switchModal('modal-kart', 'modal-g'); return false;">G.1 : documents professionnels</a></li>
                     </ul>
@@ -707,7 +875,7 @@
                 </div>
                 <div class="proof-item">
                     <img loading="lazy" src="Diagramme d'Architecture Informatique - RECEPTEUR.png" alt="Diagramme d'architecture informatique du récepteur">
-                    <p class="proof-caption">Diagramme d'architecture informatique du récepteur (conçu par le quatuor récepteur) : il montre comment la trame NEC produite par l'émetteur est décodée</p>
+                    <p class="proof-caption">Diagramme d'architecture informatique du récepteur, co-rédigé avec deux coéquipiers : il montre comment la trame NEC produite par l'émetteur est décodée</p>
                 </div>
             </div>
         </div>
@@ -811,7 +979,7 @@
             </ul>
             
             <p class="highlight-text">
-                Ce prototype a été testé avec succès en conditions réelles, démontrant fiabilité, réactivité et conformité aux attentes fonctionnelles du cahier des charges.
+                Les essais du prototype valident 22 exigences sur 24. Les deux écarts : un voyant de l'émetteur trop lumineux (96,44 mcd pour 50 mcd ± 20 %), que l'équipe propose de corriger avec une résistance de 27 kΩ, et un trou de fixation du récepteur trop proche du bord (4,94 mm pour 6 ± 0,5 mm), sans effet sur le montage.
             </p>
             
             <h3 class="missions-title" style="margin-top: 2.5rem;">Preuves de la compétence</h3>
@@ -840,7 +1008,7 @@
             <h2 class="modal-title">Rédaction de dossiers de conception et fabrication</h2>
             <p class="modal-subtitle">SAÉ S2, BUT1 : kart à hélice</p>
             <p class="highlight-text">
-                La documentation est essentielle dans l'ingénierie. J'ai rédigé un dossier de conception complet (schémas, typons, codes commentés, nomenclatures) permettant à un tiers de reproduire ou de comprendre mon système de A à Z ainsi qu'un dossier de fabrication.
+                La documentation est essentielle dans l'ingénierie. Pour le kart, j'ai co-rédigé le dossier de conception (schémas, typons, codes commentés, nomenclatures), qui permet à un tiers de comprendre et de reproduire le système. J'ai aussi relu et cosigné le dossier de fabrication.
             </p>
             <p>Dans le cadre du projet Kart à hélice télécommandé, j'ai conçu la carte émetteur du projet Kart à Hélice, un circuit intégrant 27 composants traversants articulés autour d'un microcontrôleur ATMEGA328P. L'implantation a été minutieusement optimisée sur les deux faces du circuit imprimé. Cette réflexion topologique a permis de positionner de manière stratégique les éléments d'interface externe sur la face inférieure de la carte, notamment le connecteur de batterie LiPo, le bouton poussoir du klaxon et les diodes d'émission infrarouge. Le dossier technique a été formellement validé par l'IUT (client), constituant ainsi la base documentaire certifiée pour le lancement de la fabrication et la validation de la conformité du produit. (Document complet disponible dans la partie Projets.)</p>
             <h3 class="missions-title" style="margin-top: 2.5rem;">Preuves de la compétence</h3>
@@ -860,7 +1028,7 @@
             <h3 class="missions-title">Dossier de fabrication de la carte domotique</h3>
             <p class="highlight-text">J'ai rédigé l'ensemble du dossier de fabrication de la carte, relu par mon binôme : schéma électrique, nomenclature chiffrée, typons, plan de perçage et schémas d'implantation. Chaque document renvoie aux exigences qu'il vérifie, et une matrice de conformité en fin de dossier fait le bilan.</p>
             <ul class="missions-list">
-                <li>Carte de 90 × 90 mm, conforme à l'exigence de dimensions (EX-MEC-001).</li>
+                <li>Carte conçue à 90 × 90 mm (EX-MEC-001). Mesurée ensuite à 91,30 × 91,27 mm, elle est non conforme : la découpe à la cisaille manque de précision.</li>
                 <li>Pistes de 0,51 mm minimum, isolement de 0,28 mm minimum, circuit de 1,6 mm d'épaisseur.</li>
                 <li>Plan de perçage : 6 vias de 0,6 mm, 30 trous de 1,0 mm pour les embases de l'ESP8266, 4 fixations M3.</li>
                 <li>Composants CMS côté dessus, module ESP8266 monté côté dessous sur embases.</li>
@@ -886,9 +1054,9 @@
             <p class="modal-subtitle">Compétence Vérifier</p>
             <h2 class="modal-title">Élaboration et exécution de procédures d'essais</h2>
             <p class="modal-subtitle">SAÉ S2, BUT1 : kart à hélice</p>
-            <p class="highlight-text">Une fois le système fabriqué, il faut vérifier qu'il répond au cahier des charges. J'ai pris en charge la validation du cœur de traitement numérique de la carte émetteur développée pour le projet Kart à Hélice (exigence EXIG_EMTT_TRAITEMENT). L'objectif était de certifier l'acquisition correcte des signaux analogiques issus des interfaces homme-machine (potentiomètres et bouton poussoir) et leur encodage exact au sein du protocole NEC.</p>
-            <p class="highlight-text">Pour mener à bien cette vérification, j'ai déployé une procédure d'essai rigoureuse sur banc instrumenté, mobilisant une alimentation stabilisée à 7,4 V et un oscilloscope numérique. En balayant méthodiquement plusieurs configurations de contrôle, j'ai procédé à l'acquisition ciblée et au décodage manuel, bit par bit, des trames générées. Cette analyse fine a confirmé la justesse de la conversion analogique-numérique : les consignes de direction et de vitesse (variant de 0x0 à 0xF) sont fidèlement retranscrites dans l'octet de données, tout en garantissant l'intégrité de l'adresse d'équipe et des bits complémentaires.</p>
-            <p class="highlight-text">Cette démarche méthodique a permis de valider la conformité fonctionnelle totale de l'étage de traitement numérique vis-à-vis des exigences clients, assurant ainsi la fiabilité et la robustesse de la transmission des commandes vers le récepteur.</p>
+            <p class="highlight-text">Une fois le système fabriqué, il faut vérifier qu'il répond au cahier des charges. Pour le kart à hélice, nous avons mené les essais en équipe, et j'ai participé à tous. Le premier exemple valide le cœur de traitement numérique de la carte émetteur (exigence EXIG_EMTT_TRAITEMENT) ; sa fiche d'essai a été rédigée par un autre binôme de l'équipe. L'objectif était de vérifier l'acquisition correcte des signaux analogiques issus des interfaces homme-machine (potentiomètres et bouton poussoir) et leur encodage exact au sein du protocole NEC.</p>
+            <p class="highlight-text">L'essai se fait sur un banc instrumenté, avec une alimentation stabilisée à 7,4 V et un oscilloscope numérique. Pour plusieurs positions des commandes, nous avons relevé les trames générées et les avons décodées à la main, bit par bit. Cette analyse a confirmé la justesse de la conversion analogique-numérique : les consignes de direction et de vitesse (variant de 0x0 à 0xF) sont fidèlement retranscrites dans l'octet de données, avec une adresse d'équipe et des bits complémentaires corrects.</p>
+            <p class="highlight-text">L'exigence de traitement de l'émetteur est donc conforme.</p>
             <h3 class="missions-title" style="margin-top: 2.5rem;">Preuves de la compétence</h3>
             <div class="proof-gallery">
                 <div class="proof-item">
@@ -898,6 +1066,29 @@
                 <div class="proof-item">
                     <img loading="lazy" src="Photo_test.png" alt="Photo test">
                     <p class="proof-caption">Photo illustrative des tests effectués</p>
+                </div>
+            </div>
+
+            <h3 class="missions-title" style="margin-top: 2.5rem;">Essai du traitement du récepteur</h3>
+            <p class="highlight-text">J'ai co-rédigé en binôme l'essai ESS_RCPT_TRAITEMENT. Il vérifie que le récepteur convertit une trame infrarouge en signaux de commande pour le moteur brushless et le servomoteur. Une télécommande de test envoie cinq trames, et l'oscilloscope mesure la durée de l'état haut de chaque signal.</p>
+            <div class="table-scroll">
+                <table class="proof-table">
+                    <thead><tr><th>Trame 0x21 / 0x0F</th><th>Attendu</th><th>Mesuré</th><th>Statut</th></tr></thead>
+                    <tbody>
+                        <tr><td>Moteur brushless, état haut</td><td>1 ms</td><td>1,00 ms</td><td>Conforme</td></tr>
+                        <tr><td>Servomoteur, état haut</td><td>1,5 ms</td><td>1,46 ms</td><td>Conforme</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1rem;">Les quatre autres trames, qui demandent des durées de 1 à 2 ms et l'activation du klaxon, sont aussi conformes. Le tableau complet est dans le dossier de vérification.</p>
+            <div class="proof-gallery">
+                <div class="proof-item">
+                    <img src="kart_rcpt_brushless.jpg" alt="Oscilloscope : impulsion de 1,00 ms sur la commande du moteur brushless" width="472" height="355" loading="lazy">
+                    <p class="proof-caption">Commande du moteur brushless : 1,00 ms à l'état haut</p>
+                </div>
+                <div class="proof-item">
+                    <img src="kart_rcpt_servo.jpg" alt="Oscilloscope : impulsion de 1,46 ms sur la commande du servomoteur" width="472" height="355" loading="lazy">
+                    <p class="proof-caption">Commande du servomoteur : 1,46 ms à l'état haut</p>
                 </div>
             </div>
 
@@ -911,7 +1102,7 @@
                         <tr><th>Grandeur</th><th>Valeur attendue</th><th>Valeur mesurée</th><th>Statut</th></tr>
                     </thead>
                     <tbody>
-                        <tr><td>Période du signal CLIGNOTE</td><td>1,9 s ± 20 %</td><td>1,85 s</td><td>Conforme</td></tr>
+                        <tr><td>Période du signal CLIGNOTE</td><td>1,9 s ± 20 %</td><td>1,75 s</td><td>Conforme</td></tr>
                         <tr><td>Temps actif du signal CLIGNOTE</td><td>0,1 s ± 20 %</td><td>≈ 0,10 s</td><td>Conforme</td></tr>
                     </tbody>
                 </table>
@@ -927,7 +1118,7 @@
                 </div>
                 <div class="proof-item">
                     <img src="slr_oscillo_0.png" alt="Capture d'oscilloscope du signal de clignotement" loading="lazy">
-                    <p class="proof-caption">Signal relevé à l'oscilloscope (500 ms par division) : une impulsion toutes les 1,85 s environ</p>
+                    <p class="proof-caption">Signal relevé à l'oscilloscope (500 ms par division) : une impulsion toutes les 1,75 s environ</p>
                 </div>
             </div>
         </div>
@@ -989,7 +1180,7 @@
             <button class="close-btn" type="button" aria-label="Fermer" onclick="forceCloseModal('modal-domotique')"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="modal-inner">
-            <p class="modal-subtitle">Septembre à novembre 2026, BUT2 S3</p>
+            <p class="modal-subtitle">Septembre à décembre 2026, BUT2 S3</p>
             <h2 class="modal-title">Système domotique connecté (Wi-Fi, MQTT, Home Assistant)</h2>
             <div class="modal-grid">
                 <div class="modal-image-container">
@@ -1005,6 +1196,8 @@
                         <li>Programmation de l'ESP8266 en C++ : acquisition des capteurs, communication MQTT et intégration automatique dans Home Assistant</li>
                         <li>Chiffrage de la carte : 46,85 € HT pour 50 € HT autorisés</li>
                     </ul>
+                    <h3 class="missions-title" style="margin-top: 2rem;">Résultats des essais</h3>
+                    <p>Sur 15 essais, 9 sont concluants, 2 non concluants, 3 partiels, et le dernier valide le coût avec une réserve sur le délai. La carte consomme 0,78 W au maximum pour 5 W autorisés. Elle acquiert ses mesures toutes les 1,02 s et les publie toutes les 5,00 s. Deux écarts restent à corriger : les dimensions et la détection de présence, réussie 8 fois sur 10 à 3 m.</p>
                     <h3 class="missions-title" style="margin-top: 2rem;">Compétences mobilisées</h3>
                     <ul class="missions-list">
                         <li><a href="#" onclick="switchModal('modal-domotique', 'modal-c2'); return false;">C.2 : choix des capteurs et des actionneurs</a></li>
@@ -1086,11 +1279,11 @@
             <hr class="section-separator">
             <p class="modal-subtitle">SAÉ S3, BUT2 : système domotique connecté</p>
             <h3 class="missions-title">Intégration d'une carte communicante dans une supervision</h3>
-            <p class="highlight-text">J'ai écrit le programme de l'ESP8266 (C++, environnement Arduino) qui intègre la carte domotique au système de supervision Home Assistant. À la mise sous tension, la carte se connecte au Wi-Fi puis au serveur MQTT, déclare automatiquement ses six entités (température, humidité, luminosité, présence, lumière, ventilation) grâce au mécanisme MQTT Discovery, et se reconnecte seule au serveur MQTT en cas de coupure (nouvel essai toutes les 5 secondes).</p>
+            <p class="highlight-text">J'ai écrit le programme de l'ESP8266 (C++, environnement Arduino) qui intègre la carte domotique au système de supervision Home Assistant. À la mise sous tension, la carte se connecte au Wi-Fi puis au serveur MQTT, déclare automatiquement ses six entités (température, humidité, luminosité, présence, lumière, ventilation) grâce au mécanisme MQTT Discovery. Le programme prévoit aussi une reconnexion au serveur MQTT en cas de coupure, avec un nouvel essai toutes les 5 secondes ; ce cas reste à tester.</p>
             <ul class="missions-list">
                 <li>Acquisition des capteurs toutes les secondes (EX-ACQ-005) et publication toutes les 5 secondes (EX-INT-003, EX-INT-005), cadencées par <strong>millis()</strong> pour ne jamais bloquer la réception des commandes.</li>
                 <li>Commandes de la lumière et du ventilateur reçues sur des topics <strong>/set</strong> et appliquées dès leur réception.</li>
-                <li>L'état publié est l'état réel mesuré par les comparateurs de la carte, et non l'état commandé : la supervision affiche ce qui se passe vraiment.</li>
+                <li>L'état publié est celui que lisent les comparateurs de la carte, pour que la supervision puisse signaler une panne d'actionneur. L'essai avec un actionneur débranché reste à faire.</li>
                 <li>Tampon MQTT porté à 512 octets : les messages de déclaration pour Home Assistant dépassent la limite par défaut de 256 octets.</li>
             </ul>
             <h3 class="missions-title" style="margin-top: 2.5rem;">Extrait du programme : boucle principale</h3>
@@ -1134,7 +1327,8 @@
             <ul class="missions-list">
                 <li><strong>Kart à hélice (BUT1, S2)</strong> : dossiers de conception, de fabrication et de vérification, téléchargeables ci-dessous.</li>
                 <li><strong>Système domotique (BUT2, S3)</strong> : co-rédaction du dossier de conception, rédaction complète du dossier de fabrication et archivage des fichiers de fabrication (schéma, typons, perçage, implantation) dans un dossier partagé.</li>
-                <li><strong>Système sonore et lumineux (BUT1, S1)</strong> : rédaction du dossier de vérification, relu par un coéquipier.</li>
+                <li><strong>Système sonore et lumineux (BUT1, S1)</strong> : rédaction du dossier de fabrication de la carte lumière et de la fiche d'essai du clignotement, relus par un coéquipier. <a href="#" onclick="switchModal('modal-g', 'modal-slr'); return false;">Voir la fiche</a></li>
+                <li><strong>Thermomètre de bain (BUT1, S1)</strong> : dossiers de conception, de fabrication et de vérification, co-rédigés en équipe de quatre. <a href="#" onclick="switchModal('modal-g', 'modal-thermometre'); return false;">Voir la fiche</a></li>
             </ul>
             <div class="modal-buttons">
                 <a href="Dossier_Conception_Kart.pdf" target="_blank" class="doc-button primary">
@@ -1305,7 +1499,7 @@
         }, { passive: true });
         piste.addEventListener('scrollend', function () { if (cible !== null) { clearTimeout(delai); liberer(); } });
         window.addEventListener('resize', function () { allerDiapo(actif, true); });
-        allerDiapo(2, true); // ouvre sur le projet le plus récent (S3)
+        allerDiapo(3, true); // ouvre sur le projet le plus récent (S3)
         parcours.classList.add('ready');
     })();
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" width="720" height="520" font-family="Arial, Helvetica, sans-serif" fill="#141413">
+  <g fill="none" stroke="#141413" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M150 260H190V120H236"/><path d="M190 260V400H236"/>
+    <path d="M396 120H590"/><path d="M396 400H590"/>
+    <path d="M440 120V238H466"/><path d="M440 400V282H466"/><path d="M554 260H590"/>
+  </g>
+  <g fill="#fff" stroke="#141413" stroke-width="2.5" stroke-linejoin="round">
+    <rect x="20" y="215" width="130" height="90" rx="8"/>
+    <rect x="236" y="75" width="160" height="90" rx="8"/>
+    <rect x="236" y="355" width="160" height="90" rx="8"/>
+    <rect x="466" y="220" width="88" height="80" rx="8"/>
+  </g>
+  <g><circle cx="190" cy="260" r="5"/><circle cx="440" cy="120" r="5"/><circle cx="440" cy="400" r="5"/></g>
+  <g stroke="#141413" stroke-width="2.5">
+    <circle cx="612" cy="120" r="22" fill="#2f6fde"/><circle cx="612" cy="260" r="22" fill="#2e9e4f"/><circle cx="612" cy="400" r="22" fill="#d83a34"/>
+  </g>
+  <g text-anchor="middle">
+    <g font-size="20" font-weight="700"><text x="85" y="255">LM35DZ</text><text x="316" y="115">Comparateur</text><text x="316" y="395">Comparateur</text><text x="510" y="256">NOR</text></g>
+    <g font-size="17"><text x="85" y="281">10 mV/°C</text><text x="316" y="141">seuil 0,36 V</text><text x="316" y="421">seuil 0,39 V</text><text x="510" y="280">74HC02</text></g>
+    <g font-size="17" fill="#3f3f3b"><text x="316" y="190">T &lt; 36 °C</text><text x="316" y="470">T &gt; 39 °C</text><text x="85" y="330">Capteur</text></g>
+    <g font-size="17"><text x="612" y="166">Trop froid</text><text x="612" y="306">Adapté</text><text x="612" y="446">Trop chaud</text></g>
+  </g>
+</svg>
