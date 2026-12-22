@@ -477,10 +477,10 @@
                     <h3>Maintenir</h3>
                     <p class="desc">Un système en condition opérationnelle</p>
                     <span class="comp-level">S3 en cours</span>
-                    <p class="comp-note">Compétence ouverte en 2e année : preuves en cours de constitution.</p>
+                    <p class="comp-note">Compétence ouverte en 2e année : première preuve au S3, à compléter.</p>
                 </div>
                 <ul class="ac-list">
-                        <li class="reveal" style="--d: 0.00s"><div class="ac pending"><span class="ac-code">M.1</span><span class="ac-text">J'applique une opération de maintenance (préventive, corrective, améliorative) à un système.<span class="ac-proof">Preuve à venir</span></span></div></li>
+                        <li class="reveal" style="--d: 0.00s"><button type="button" class="ac" onclick="openModal('modal-m1')"><span class="ac-code">M.1</span><span class="ac-text">J'applique une opération de maintenance (préventive, corrective, améliorative) à un système.<span class="ac-proof">Système domotique</span></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>
                         <li class="reveal" style="--d: 0.06s"><div class="ac pending"><span class="ac-code">M.2</span><span class="ac-text">Je rédige la procédure de maintenance d'un système.<span class="ac-proof">Preuve à venir</span></span></div></li>
                 </ul>
             </div>
@@ -1173,6 +1173,43 @@
     </div>
 </div>
 
+<div class="modal-overlay" id="modal-m1" onclick="closeModal(event, 'modal-m1')">
+    <div class="modal-content" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
+        <div class="modal-top-bar">
+            <span class="modal-ref">Compétence M.1</span>
+            <button class="close-btn" type="button" aria-label="Fermer" onclick="forceCloseModal('modal-m1')"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="modal-inner">
+            <p class="modal-subtitle">Compétence Maintenir</p>
+            <h2 class="modal-title">Remise en état d'une carte endommagée au four de refusion</h2>
+            <p class="modal-subtitle">SAÉ S3, BUT2 : système domotique connecté</p>
+            <p class="highlight-text">Le passage au four de refusion a brûlé une zone de la carte domotique et l'a fait gonfler. Nous avons mené une maintenance corrective en équipe pour la remettre en service avant les essais.</p>
+            <div class="table-scroll">
+                <table class="proof-table">
+                    <thead><tr><th>Défaut</th><th>Opération</th><th>Réalisée par</th></tr></thead>
+                    <tbody>
+                        <tr><td>Pistes coupées</td><td>Ajout d'étain pour rétablir les liaisons</td><td>L'équipe</td></tr>
+                        <tr><td>Résistances en court-circuit, à cause du gonflement de la carte</td><td>Résistances ressoudées</td><td>Moi</td></tr>
+                        <tr><td>Connecteurs qui se décollaient en arrachant les pistes</td><td>Fixation à la colle chaude, une fois toute la carte fonctionnelle</td><td>L'équipe</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="proof-gallery" style="margin-top: 20px;">
+                <div class="proof-item">
+                    <img src="domo_repare_zone.jpg" alt="Zone brûlée de la carte après réparation : liaisons refaites près du circuit intégré et connecteurs maintenus par de la colle chaude" loading="lazy">
+                    <p class="proof-caption">Zone réparée : liaisons refaites près du circuit intégré, connecteurs maintenus à la colle chaude, bord de carte brûlé à gauche</p>
+                </div>
+                <div class="proof-item">
+                    <img src="domo_repare_marche.jpg" alt="Carte réparée sous tension, avec ses capteurs, sa lumière allumée et son ventilateur" loading="lazy">
+                    <p class="proof-caption">Carte réparée, sous tension le 18/12/2026, avec ses capteurs, sa lumière et son ventilateur</p>
+                </div>
+            </div>
+            <h3 class="missions-title" style="margin-top: 2.5rem;">Résultat</h3>
+            <p>La carte réparée a pu passer ses 15 essais de vérification, dont 9 sont concluants. Elle consomme au maximum 0,78 W, pour 5 W autorisés. <a href="#" onclick="switchModal('modal-m1', 'modal-domotique'); return false;">Voir le projet</a></p>
+        </div>
+    </div>
+</div>
+
 <div class="modal-overlay" id="modal-domotique" onclick="closeModal(event, 'modal-domotique')">
     <div class="modal-content" role="dialog" aria-modal="true" onclick="event.stopPropagation()">
         <div class="modal-top-bar">
@@ -1195,6 +1232,7 @@
                         <li>Réparation d'une piste coupée par une rayure, vérifiée au multimètre avant et après la soudure au four</li>
                         <li>Programmation de l'ESP8266 en C++ : acquisition des capteurs, communication MQTT et intégration automatique dans Home Assistant</li>
                         <li>Chiffrage de la carte : 46,85 € HT pour 50 € HT autorisés</li>
+                        <li>Remise en état de la carte, endommagée par le four de refusion : résistances ressoudées par moi, pistes et connecteurs réparés en équipe</li>
                     </ul>
                     <h3 class="missions-title" style="margin-top: 2rem;">Résultats des essais</h3>
                     <p>Sur 15 essais, 9 sont concluants, 2 non concluants, 3 partiels, et le dernier valide le coût avec une réserve sur le délai. La carte consomme 0,78 W au maximum pour 5 W autorisés. Elle acquiert ses mesures toutes les 1,02 s et les publie toutes les 5,00 s. Deux écarts restent à corriger : les dimensions et la détection de présence, réussie 8 fois sur 10 à 3 m.</p>
@@ -1203,6 +1241,7 @@
                         <li><a href="#" onclick="switchModal('modal-domotique', 'modal-c2'); return false;">C.2 : choix des capteurs et des actionneurs</a></li>
                         <li><a href="#" onclick="switchModal('modal-domotique', 'modal-c4'); return false;">C.4 : dossier de fabrication</a></li>
                         <li><a href="#" onclick="switchModalAt('modal-domotique', 'modal-v2', 'v2-domo'); return false;">V.2 : réparation d'une piste coupée</a></li>
+                        <li><a href="#" onclick="switchModal('modal-domotique', 'modal-m1'); return false;">M.1 : remise en état après le four</a></li>
                         <li><a href="#" onclick="switchModal('modal-domotique', 'modal-i1'); return false;">I1.1 : intégration de la carte dans Home Assistant</a></li>
                         <li><a href="#" onclick="switchModal('modal-domotique', 'modal-g'); return false;">G.1 et G.2 : documents professionnels et budget</a></li>
                     </ul>
